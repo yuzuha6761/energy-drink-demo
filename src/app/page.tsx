@@ -1,64 +1,117 @@
-import Image from "next/image";
+"use client";
+
+import { useTranslation } from "react-i18next";
+import { useExampleStore } from "@/stores/exampleStore";
+import { Scene3D } from "@/components/Scene3D";
+import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 
 export default function Home() {
+  const { t } = useTranslation();
+  const { count, increment, decrement, reset } = useExampleStore();
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-8 dark:from-gray-900 dark:to-gray-800">
+      <main className="mx-auto max-w-6xl space-y-8">
+        <header className="flex items-center justify-between rounded-lg bg-white p-6 shadow-md dark:bg-gray-800">
+          <h1 className="text-3xl font-bold text-gray-900 dark:text-white">
+            {t("welcome")} - Energy Drink Demo
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <LanguageSwitcher />
+        </header>
+
+        <div className="grid gap-8 md:grid-cols-2">
+          <section className="rounded-lg bg-white p-6 shadow-md dark:bg-gray-800">
+            <h2 className="mb-4 text-2xl font-semibold text-gray-900 dark:text-white">
+              Zustand Store Demo
+            </h2>
+            <div className="space-y-4">
+              <div className="text-center">
+                <p className="text-6xl font-bold text-blue-600">{count}</p>
+                <p className="mt-2 text-sm text-gray-600 dark:text-gray-400">
+                  Current Count
+                </p>
+              </div>
+              <div className="flex gap-2">
+                <button
+                  onClick={decrement}
+                  className="flex-1 rounded bg-red-500 px-4 py-2 font-semibold text-white hover:bg-red-600"
+                >
+                  -1
+                </button>
+                <button
+                  onClick={reset}
+                  className="flex-1 rounded bg-gray-500 px-4 py-2 font-semibold text-white hover:bg-gray-600"
+                >
+                  Reset
+                </button>
+                <button
+                  onClick={increment}
+                  className="flex-1 rounded bg-green-500 px-4 py-2 font-semibold text-white hover:bg-green-600"
+                >
+                  +1
+                </button>
+              </div>
+            </div>
+          </section>
+
+          <section className="rounded-lg bg-white p-6 shadow-md dark:bg-gray-800">
+            <h2 className="mb-4 text-2xl font-semibold text-gray-900 dark:text-white">
+              i18n Demo
+            </h2>
+            <div className="space-y-3">
+              <div className="rounded border border-gray-200 p-4 dark:border-gray-700">
+                <p className="text-lg">
+                  <span className="font-semibold">Key: </span>
+                  <code className="rounded bg-gray-100 px-2 py-1 dark:bg-gray-700">
+                    welcome
+                  </code>
+                </p>
+                <p className="mt-2 text-xl text-blue-600">{t("welcome")}</p>
+              </div>
+              <div className="rounded border border-gray-200 p-4 dark:border-gray-700">
+                <p className="text-lg">
+                  <span className="font-semibold">Key: </span>
+                  <code className="rounded bg-gray-100 px-2 py-1 dark:bg-gray-700">
+                    hello
+                  </code>
+                </p>
+                <p className="mt-2 text-xl text-blue-600">{t("hello")}</p>
+              </div>
+            </div>
+          </section>
+        </div>
+
+        <section className="rounded-lg bg-white p-6 shadow-md dark:bg-gray-800">
+          <h2 className="mb-4 text-2xl font-semibold text-gray-900 dark:text-white">
+            React Three Fiber + Drei Demo
+          </h2>
+          <Scene3D />
+          <p className="mt-4 text-center text-sm text-gray-600 dark:text-gray-400">
+            Use mouse to rotate and zoom the 3D scene
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+        </section>
+
+        <section className="rounded-lg bg-gradient-to-r from-blue-500 to-purple-600 p-6 text-white shadow-md">
+          <h2 className="mb-4 text-2xl font-semibold">CDN Loading Strategy</h2>
+          <div className="space-y-2 text-sm">
+            <p>
+              ✅ <strong>Production Mode:</strong> Dependencies loaded from CDN
+              (esm.sh)
+            </p>
+            <p>
+              ✅ <strong>Dynamic Version Detection:</strong> React version
+              automatically matched with compatible R3F version
+            </p>
+            <p>
+              ✅ <strong>Optimized Bundle:</strong> External dependencies reduce
+              bundle size
+            </p>
+            <p>
+              ✅ <strong>Current Setup:</strong> React 19.2.3 → R3F 9.5.0 →
+              Three.js 0.171.0
+            </p>
+          </div>
+        </section>
       </main>
     </div>
   );
